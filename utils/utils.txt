@@ -1,0 +1,17 @@
+=== COMPILER EN C++ (g++) ===
+
+--- Un seul fichier ---
+g++ -std=c++20 -O2 -Wall -Wextra -o prog prog.cpp
+./prog data.txt
+
+
+--- Avec utils (en-tête utils.hh + source utils.cpp) ---
+Dans le .cpp :   #include "utils.hh"
+g++ -std=c++20 -O2 -Wall -Wextra -Iutils dayX/X.cpp utils/utils.cpp -o dayX/X
+
+
+--- Script ---
+Depuis la racine adventofcode :
+./utils/compil.sh day1
+  -> compile chaque dayX/*.cpp en dayX/<nom> (lié avec utils/utils.cpp s'il existe)
+./day1/firstquestion day1/data.txt
